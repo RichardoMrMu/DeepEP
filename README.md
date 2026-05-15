@@ -337,6 +337,7 @@ The library provides some environment variables, which may be useful:
     - `EP_SUPPRESS_NCCL_CHECK`: `0` or `1`, suppress NCCL version mismatch checking, `0` by default
     - `EP_AVOID_RECORD_STREAM`: `0` or `1`, avoid `record_stream` on output tensors, `0` by default
     - `EP_NUM_TOPK_IDX_BITS`: integer, override the number of bits for top-k index encoding, `0` (auto) by default
+    - `EP_SUPPRESS_NUMA_BALANCING_WARNING`: `0` or `1`, suppress the warning emitted when Linux automatic NUMA balancing is enabled, `0` by default
 - Networking
     - `EP_NIC_NAME`: string, the default NIC name used to query NIC properties, `mlx5_0` by default
     - `EP_OVERRIDE_RDMA_SL`: integer, override the RDMA service level index for traffic isolation

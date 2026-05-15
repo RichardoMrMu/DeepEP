@@ -18,6 +18,7 @@ from ..utils.envs import (
     check_nvlink_connections, check_torch_deterministic,
     get_nvlink_gbs, get_rdma_gbs
 )
+from ..utils.numa import warn_if_auto_numa_balancing_enabled
 from ..utils.comm import get_nccl_comm_handle
 
 
@@ -159,6 +160,8 @@ class ElasticBuffer:
             explicitly_destroy: If this flag is set to True, you need to explicitly call `destroy()` to release resources;
                 otherwise, the resources will be released by the destructor.
         """
+        warn_if_auto_numa_balancing_enabled(stacklevel=3)
+
         # Some useful utilities
         self.group = group
         self.rank_idx = group.rank()

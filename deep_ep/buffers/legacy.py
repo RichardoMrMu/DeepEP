@@ -9,6 +9,7 @@ import deep_ep._C as _C
 from deep_ep._C import Config, EventHandle
 from ..utils.event import EventOverlap
 from ..utils.envs import check_nvlink_connections, check_torch_deterministic
+from ..utils.numa import warn_if_auto_numa_balancing_enabled
 
 
 class Buffer:
@@ -63,6 +64,7 @@ class Buffer:
                 Note: Releasing resources in the destructor may cause Python's exception handling process to hang.
             comm: the `mpi4py.MPI.Comm` communicator to use in case the group parameter is absent.
         """
+        warn_if_auto_numa_balancing_enabled(stacklevel=3)
         check_nvlink_connections(group)
 
         # Initialize the CPP runtime
